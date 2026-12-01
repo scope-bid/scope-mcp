@@ -1,0 +1,11 @@
+{
+  "name": "scope-legal",
+  "version": "1.0.0",
+  "description": "Order the outside work a case needs from Gemini CLI. A qualified professional does it, a person at your firm approves it, and Scope keeps the proof and the cost with the case.",
+  "mcpServers": {
+    "scope-legal": {
+      "httpUrl": "https://scope.bid/api/mcp/legal"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
