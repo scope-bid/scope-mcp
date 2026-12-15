@@ -10,7 +10,7 @@ Model Context Protocol servers for Scope.bid professional dispatch across legal,
 
 ## What this is
 
-Model Context Protocol servers that let AI assistants dispatch requests to credentialed human professionals and get back each professional's price, computed from their own published rate card.
+Model Context Protocol servers that let AI agents dispatch requests to credentialed human professionals and get back each professional's price, computed from their own published rate card.
 
 - `@scope-bid/scope-mcp` - legal services (live)
 - `@scope-bid/scope-claims-mcp` - insurance claims (preview)

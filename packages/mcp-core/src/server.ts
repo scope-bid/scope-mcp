@@ -56,8 +56,7 @@ export function createScopeServer(config: ScopeServerConfig): ScopeServerInstanc
 
   // Instructions travel on initialize so a client knows the two facts
   // that govern every tool here before it calls one: nothing commits the
-  // firm to payment unless a person at the firm approves it or a
-  // pre-authorization the firm has set up covers it, and a
+  // firm to payment unless a person at the firm approves it, and a
   // demo token is not a firm token. The hosted HTTP transport sends its
   // own, shorter instructions; these differ on purpose because this
   // package calls Scope's REST routes directly, where a missing or demo
@@ -69,7 +68,7 @@ export function createScopeServer(config: ScopeServerConfig): ScopeServerInstanc
     demoMode
       ? "This Scope connection has no firm API token (a demo token does not count as one). The tools that need one return an error, any tool that reads without one returns Scope's public directory, not the firm's records, and nothing here dispatches real work, engages a professional, or moves money."
       : "This Scope connection uses the firm's API token.",
-    "APPROVAL: a dispatch or award requested through these tools waits for a person at the firm to approve it unless a pre-authorization the firm has set up covers it, in which case it commits within that pre-authorization's limits.",
+    "APPROVAL: a dispatch or award requested through these tools waits for a person at the firm to approve it. No firm setting, spending threshold or request field turns that approval off.",
     "PAYMENT: awards settle as a Stripe invoice issued to the firm when the matter completes. No card is captured and no payment method is collected inside this conversation.",
   ].join(" ");
 
