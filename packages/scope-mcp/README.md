@@ -1,8 +1,8 @@
 # @scope-bid/scope-mcp
 
-> Open source MCP server for legal-services procurement. Lets any MCP-compatible AI assistant (Claude, ChatGPT, Microsoft Copilot, Cursor, Cowork) engage legal professionals at their published rate-card prices. An award waits for a person at the firm to approve it unless the firm has set up a pre-authorization that covers it, in which case it commits within that pre-authorization's limits.
+> Open source MCP server for legal-services procurement. Lets any MCP-compatible AI agent (Claude, ChatGPT, Microsoft Copilot, Cursor, Cowork) engage legal professionals at their published rate-card prices. A person at the firm approves every award before any money is committed or a professional is contacted.
 
-First vertical-services MCP server published to Anthropic's official MCP Registry. Live since 2026-05-03 at `bid.scope/legal`.
+Listed on Anthropic's official MCP Registry since 2026-05-03 at `bid.scope/legal`.
 
 [Live demo](https://scope.bid) | [MCP Registry listing](https://registry.modelcontextprotocol.io/v0/servers?search=bid.scope) | [Platform](https://scope.bid)
 
@@ -10,9 +10,9 @@ First vertical-services MCP server published to Anthropic's official MCP Registr
 
 A lawyer or paralegal types into their AI:
 
-> "I need a court reporter for the Sarah Chen deposition on June 15 at our Oakland office. Plaintiff PI matter."
+> "I need a court reporter for the plaintiff's deposition on June 15 at our Oakland office. Plaintiff PI matter."
 
-Scope returns the standing rate-card prices of credentialed professionals in the category, under their own names, in seconds. A dispatch waits for a person at the firm to approve it unless a pre-authorization the firm has set up covers it, in which case it commits within that pre-authorization's limits. Once approved, the professional accepts, mobilizes, delivers. All inside the same AI conversation.
+Scope returns the standing rate-card prices of credentialed professionals in the category, under their own names, in seconds. A dispatch waits for a person at the firm to approve it. No firm setting, spending threshold or request field turns that approval off. Once approved, the professional accepts, mobilizes, delivers. All inside the same AI conversation.
 
 ## Categories
 
@@ -32,7 +32,7 @@ bid.scope/legal
 
 ## How it works
 
-This package is the open-source SDK layer. The platform is hosted at scope.bid (same pattern as Stripe SDKs talking to api.stripe.com). You connect the MCP server, your AI calls it, the platform handles dispatch at published rate-card prices, approval by a person at the firm on every commitment a pre-authorization does not cover, payment via Stripe Connect, and the audit trail.
+This package is the open-source SDK layer. The platform is hosted at scope.bid (same pattern as Stripe SDKs talking to api.stripe.com). You connect the MCP server, your AI calls it, the platform handles dispatch at published rate-card prices, approval by a person at the firm on every award, payment via Stripe Connect, and the audit trail.
 
 The professional's published price is the price they keep. Scope's fee is a separate line on the firm's invoice. Two lines, always: the professional's price, and Scope's fee. Never one blended number. The fee is worked out on the professional's price, leaving out mileage and outside costs such as postage when they are listed on their own lines.
 
@@ -48,7 +48,7 @@ See the [scope.bid install guide](https://scope.bid/install) for the exact confi
 
 ## Status
 
-Scope is live in production with demo mode available; it is opening to its first firms and professionals now. On the official Anthropic MCP Registry since 2026-05-03. Stripe Connect for payments. Rate-card pricing; a person at the firm approves every commitment a pre-authorization does not cover.
+Scope is live in production with demo mode available; it is opening to its first firms and professionals now. On the official Anthropic MCP Registry since 2026-05-03. Stripe Connect for payments. Rate-card pricing; a person at the firm approves every award.
 
 ## License
 
