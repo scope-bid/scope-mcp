@@ -43,7 +43,7 @@ cloudflared tunnel route dns scope-gateway gateway.your-firm.com
 cloudflared tunnel run --url http://localhost:8080 scope-gateway
 ```
 
-Your AI assistant talks to `https://gateway.your-firm.com`, which Cloudflare Tunnel routes to the in-perimeter container over a reverse outbound connection. No inbound firewall rules.
+Your AI agent talks to `https://gateway.your-firm.com`, which Cloudflare Tunnel routes to the in-perimeter container over a reverse outbound connection. No inbound firewall rules.
 
 ## Verify
 
