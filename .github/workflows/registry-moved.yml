@@ -1,0 +1,55 @@
+# Points the three first MCP Registry names at the current ones.
+#
+# Scope first listed these servers under io.github.scope-bid/*. The current
+# listings are bid.scope/legal, bid.scope/claims and bid.scope/aec. This
+# publishes one last version of each old name that says so, then marks the
+# old name deprecated with the same pointer. Nothing is deleted.
+#
+# Signs in with this workflow's own GitHub identity (OIDC), so no key is
+# stored. Run by hand only. A second run skips what is already done.
+name: Point old registry names at the current ones
+
+on:
+  workflow_dispatch:
+
+jobs:
+  point:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      PUBLISHER_VERSION: v1.7.6
+      PUBLISHER_SHA256: bcc96ca630cae4cf503b4550bd4a17462d42ad4819273bee56f4385bb059ddee
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Get the registry publisher and check it
+        run: |
+          curl -sSfL -o publisher.tar.gz "https://github.com/modelcontextprotocol/registry/releases/download/${PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${PUBLISHER_SHA256}  publisher.tar.gz" | sha256sum -c -
+          tar -xzf publisher.tar.gz mcp-publisher
+
+      - name: Check the three files
+        run: for f in registry-moved/*.json; do ./mcp-publisher validate "$f"; done
+
+      - name: Sign in with this workflow's GitHub identity
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish the last version of each old name
+        run: |
+          for f in registry-moved/*.json; do
+            name=$(jq -r .name "$f"); version=$(jq -r .version "$f")
+            url="https://registry.modelcontextprotocol.io/v0/servers/$(jq -rn --arg n "$name" '$n|@uri')/versions/$version"
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' "$url")" = "200" ]; then
+              echo "$name $version is already published"
+            else
+              ./mcp-publisher publish "$f"
+            fi
+          done
+
+      - name: Mark the old names deprecated, with the pointer
+        run: |
+          for f in registry-moved/*.json; do
+            ./mcp-publisher status --status deprecated --all-versions --message "$(jq -r .description "$f")" "$(jq -r .name "$f")"
+          done
