@@ -51,5 +51,6 @@ jobs:
       - name: Mark the old names deprecated, with the pointer
         run: |
           for f in registry-moved/*.json; do
-            ./mcp-publisher status --status deprecated --all-versions --message "$(jq -r .description "$f")" "$(jq -r .name "$f")"
+            # The publisher asks "Continue? [y/N]" before it changes a status.
+            echo y | ./mcp-publisher status --status deprecated --all-versions --message "$(jq -r .description "$f")" "$(jq -r .name "$f")"
           done
