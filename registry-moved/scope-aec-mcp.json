@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.scope-bid/scope-aec-mcp",
+  "title": "Scope AEC (moved to bid.scope/aec)",
+  "description": "This listing has moved. Use bid.scope/aec, Scope's current preview for construction.",
+  "version": "0.1.2",
+  "websiteUrl": "https://scope.bid/mcp",
+  "repository": {
+    "url": "https://github.com/scope-bid/scope-mcp",
+    "source": "github"
+  }
+}

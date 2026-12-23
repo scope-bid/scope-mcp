@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.scope-bid/scope-claims-mcp",
+  "title": "Scope claims (moved to bid.scope/claims)",
+  "description": "This listing has moved. Use bid.scope/claims, Scope's current preview for insurance claims.",
+  "version": "0.1.2",
+  "websiteUrl": "https://scope.bid/mcp",
+  "repository": {
+    "url": "https://github.com/scope-bid/scope-mcp",
+    "source": "github"
+  }
+}

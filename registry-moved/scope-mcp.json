@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.scope-bid/scope-mcp",
+  "title": "Scope (moved to bid.scope/legal)",
+  "description": "This listing has moved. Use bid.scope/legal, Scope's current listing for legal work.",
+  "version": "0.2.2",
+  "websiteUrl": "https://scope.bid/mcp",
+  "repository": {
+    "url": "https://github.com/scope-bid/scope-mcp",
+    "source": "github"
+  }
+}
